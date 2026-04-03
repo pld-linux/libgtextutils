@@ -5,13 +5,16 @@
 Summary:	Gordon's text-utility classes
 #Summary(pl.UTF-8):	-
 Name:		libgtextutils
-Version:	0.6
-Release:	1
+Version:	0.7
+Release:	2
 License:	AGPL v3
 Group:		Libraries
-Source0:	http://hannonlab.cshl.edu/fastx_toolkit/%{name}-%{version}.tar.bz2
-# Source0-md5:	d6969aa0d31cc934e1fedf3fe3d0dc63
-URL:		http://hannonlab.cshl.edu/fastx_toolkit/index.html
+Source0:	https://github.com/agordon/libgtextutils/releases/download/%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	593c7c62e3c76ec49f5736eed4f96806
+Patch0:		gcc6-istream-bool.patch
+Patch1:		fix-implicit-conversion.patch
+Patch2:		avoid-deprecated-binary-function.patch
+URL:		https://github.com/agordon/libgtextutils
 BuildRequires:	libstdc++-devel
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -46,6 +49,9 @@ Statyczna biblioteka libgtextutils.
 
 %prep
 %setup -q
+%patch -P0 -p1
+%patch -P1 -p1
+%patch -P2 -p1
 
 %build
 %configure \
@@ -72,8 +78,8 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc AUTHORS COPYING NEWS README THANKS
-%attr(755,root,root) %{_libdir}/libgtextutils-0.6.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libgtextutils-0.6.so.0
+%attr(755,root,root) %{_libdir}/libgtextutils-0.7.so.*.*.*
+%attr(755,root,root) %ghost %{_libdir}/libgtextutils-0.7.so.0
 
 %files devel
 %defattr(644,root,root,755)
