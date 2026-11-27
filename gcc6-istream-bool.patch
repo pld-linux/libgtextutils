@@ -1,0 +1,10 @@
+--- libgtextutils-0.7.orig/src/gtextutils/text_line_reader.cpp	2014-01-05 21:09:32.000000000 +0100
++++ libgtextutils-0.7/src/gtextutils/text_line_reader.cpp	2026-03-15 01:47:11.153712191 +0100
+@@ -44,6 +44,6 @@
+ 	if (input_stream.eof())
+ 		return false;
+ 
+-	return input_stream ;
++	return input_stream.good();
+ }
+ 

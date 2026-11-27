@@ -1,0 +1,20 @@
+--- libgtextutils-0.7.orig/src/gtextutils/natsort.h	2014-01-05 21:09:32.000000000 +0100
++++ libgtextutils-0.7/src/gtextutils/natsort.h	2026-03-15 01:47:21.683238317 +0100
+@@ -78,7 +78,7 @@
+ 
+ #include <string>
+ 
+-struct natural_sort_predicate : public std::binary_function<std::string, std::string, bool>
++struct natural_sort_predicate
+ {
+ 	bool operator() ( const std::string& s1, const std::string& s2 )
+ 	{
+@@ -86,7 +86,7 @@
+ 	}
+ };
+ 
+-struct natural_sort_ignore_case_predicate : public std::binary_function<std::string, std::string, bool>
++struct natural_sort_ignore_case_predicate
+ {
+ 	bool operator() ( const std::string& s1, const std::string& s2 )
+ 	{
