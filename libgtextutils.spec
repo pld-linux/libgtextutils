@@ -6,7 +6,7 @@ Summary:	Gordon's text-utility classes
 #Summary(pl.UTF-8):	-
 Name:		libgtextutils
 Version:	0.7
-Release:	2
+Release:	3
 License:	AGPL v3
 Group:		Libraries
 Source0:	https://github.com/agordon/libgtextutils/releases/download/%{version}/%{name}-%{version}.tar.gz
